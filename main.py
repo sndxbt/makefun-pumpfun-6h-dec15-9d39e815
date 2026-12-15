@@ -8,7 +8,7 @@ import sys
 from collections import deque
 
 LAM = 1_000_000_000
-MAX_MINTS = 28
+MAX_MINTS = 30
 MAX_OPEN = 4
 
 
