@@ -257,7 +257,7 @@ class Bot:
                 c.exit_sent = True
                 continue
             # second-wave add: profit plus fresh distinct buyers, once
-            if (c.adds < 3 and not c.complete and ret >= 0.25 + 0.45 * c.adds
+            if (c.adds < 1 and not c.complete and ret >= 0.60 + 0.45 * c.adds
                     and r_buyers >= 4 and r_sell <= 0.4 * max(r_buy, 1)
                     and not c.creator_sold and not self.halted
                     and not any(o["mint"] == mint and o["side"] == "buy"
