@@ -25,7 +25,7 @@ class Coin:
                  "creator_sold", "biggest_sell", "top_buyer", "per_user",
                  "first_price", "peak_price", "price", "real_sol", "v_sol",
                  "v_tok", "complete", "recent", "entered", "added",
-                 "entry_slot", "pos_peak", "exit_sent", "buy_pending")
+                 "entry_slot", "pos_peak", "exit_sent", "buy_pending", "adds")
 
     def __init__(self, mint, slot, ts):
         self.mint = mint
@@ -57,6 +57,7 @@ class Coin:
         self.pos_peak = 0.0
         self.exit_sent = False
         self.buy_pending = False
+        self.adds = 0
 
 
 class Bot:
@@ -256,14 +257,17 @@ class Bot:
                 c.exit_sent = True
                 continue
             # second-wave add: profit plus fresh distinct buyers, once
-            if (not c.added and not c.complete and ret >= 0.30
+            if (c.adds < 3 and not c.complete and ret >= 0.25 + 0.45 * c.adds
                     and r_buyers >= 4 and r_sell <= 0.4 * max(r_buy, 1)
-                    and not c.creator_sold and not self.halted):
+                    and not c.creator_sold and not self.halted
+                    and not any(o["mint"] == mint and o["side"] == "buy"
+                                for o in self.pending.values())):
                 cap = c.real_sol // 100
-                size = min(int(cap * 0.98), int(self.cash * 0.022))
+                size = min(int(cap * 0.98), int(self.cash * 0.040))
                 if size >= int(0.012 * LAM):
                     orders.append(self.order("buy", mint, size))
                     c.added = True
+                    c.adds += 1
         # ---- fresh entries ----
         open_count = len(self.positions) + sum(
             1 for o in self.pending.values() if o["side"] == "buy"
