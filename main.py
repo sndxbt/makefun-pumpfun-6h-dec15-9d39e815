@@ -246,7 +246,7 @@ class Bot:
             exit_now = (
                 dump
                 or ret <= -0.18
-                or (c.pos_peak >= 0.5 and ret <= c.pos_peak - 0.28)
+                or (c.pos_peak >= 1.0 and ret <= c.pos_peak - 0.45)
                 or (c.pos_peak >= 2.2 and ret <= c.pos_peak - 0.55)
                 or (held > 3000 and ret < 0.15)
                 or held > 11000
@@ -257,13 +257,13 @@ class Bot:
                 c.exit_sent = True
                 continue
             # second-wave add: profit plus fresh distinct buyers, once
-            if (c.adds < 1 and not c.complete and ret >= 0.60 + 0.45 * c.adds
+            if (c.adds < 1 and not c.complete and ret >= 0.30 + 0.45 * c.adds
                     and r_buyers >= 4 and r_sell <= 0.4 * max(r_buy, 1)
                     and not c.creator_sold and not self.halted
                     and not any(o["mint"] == mint and o["side"] == "buy"
                                 for o in self.pending.values())):
                 cap = c.real_sol // 100
-                size = min(int(cap * 0.98), int(self.cash * 0.040))
+                size = min(int(cap * 0.98), int(self.cash * 0.022))
                 if size >= int(0.012 * LAM):
                     orders.append(self.order("buy", mint, size))
                     c.added = True
