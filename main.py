@@ -163,7 +163,7 @@ class Bot:
         if c.complete or c.creator_sold or c.entered:
             return None
         age = self.slot - c.born_slot
-        if age < 3 or age > (9000 if late else 650):
+        if age < 2 or age > (9000 if late else 380):
             return None
         if c.price <= 0 or c.real_sol < int(0.45 * LAM):
             return None
