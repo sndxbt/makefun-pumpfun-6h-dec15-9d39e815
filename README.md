@@ -5,7 +5,7 @@ sprint. It only probes fresh coins where the creator bought in, many
 distinct buyers followed, and sell pressure is still small; it adds once
 when a second wave of buyers confirms, and exits on a hard stop, a
 trailing give-back, a creator dump, or a time stop. A portfolio drawdown
-guard halts new entries. At most 42 coins, at most 4 open at once.
+guard halts new entries. At most 30 coins, at most 4 open at once.
 
 Entry for [Pump.fun 6H Paper Sprint (Dec 15)](https://make.fun/c/u-bryanphan-pump-fun-6h-paper-sprint-dec-15-9d39e815).
 
