@@ -1,0 +1,8 @@
+Build a deterministic pump.fun replay bot (hello/batch/orders/done,
+one reply per batch echoing seq). Paper 10 SOL, max 5 open, order cap
+1% of real reserve, guardrail: round trips >=0.01 SOL on >=20 mints,
+drawdown <=50%. Leaderboard lesson: selective quality beats churn;
+many-mint high-frequency bots lose badly. Direction: creator skin +
+broad distinct-buyer inflow + anti-dump veto, probe then one
+second-wave add, hard stop, trailing exit, portfolio DD guard,
+cap ~42 mints. Stdlib only, hostile input must not crash it.
