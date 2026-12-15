@@ -246,7 +246,7 @@ class Bot:
             exit_now = (
                 dump
                 or ret <= -0.18
-                or (c.pos_peak >= 1.0 and ret <= c.pos_peak - 0.45)
+                or (c.pos_peak >= 1.5 and ret <= c.pos_peak - 0.65)
                 or (c.pos_peak >= 2.2 and ret <= c.pos_peak - 0.55)
                 or (held > 3000 and ret < 0.15)
                 or held > 11000
