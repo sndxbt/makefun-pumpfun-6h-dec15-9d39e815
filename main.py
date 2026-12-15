@@ -163,9 +163,9 @@ class Bot:
         if c.complete or c.creator_sold or c.entered:
             return None
         age = self.slot - c.born_slot
-        if age < 8 or age > (9000 if late else 1400):
+        if age < 3 or age > (9000 if late else 650):
             return None
-        if c.price <= 0 or c.real_sol < int(0.7 * LAM):
+        if c.price <= 0 or c.real_sol < int(0.45 * LAM):
             return None
         total = c.buy_sol + c.sell_sol
         if total <= 0:
@@ -177,15 +177,15 @@ class Bot:
             return None
         if c.buy_sol > 0 and c.top_buyer > 0.50 * c.buy_sol:
             return None
-        need_buyers = 6 if late else 14
-        if len(c.buyers) < need_buyers or c.buy_n < need_buyers + 2:
+        need_buyers = 6 if late else 7
+        if len(c.buyers) < need_buyers or c.buy_n < need_buyers + 1:
             return None
         # creator skin in the game, unless breadth is overwhelming
-        if c.creator_buy < int(0.20 * LAM) and len(c.buyers) < 22:
+        if c.creator_buy < int(0.30 * LAM) and len(c.buyers) < 14:
             return None
         if c.first_price > 0:
             multiple = c.price / c.first_price
-            if multiple < 1.25 or multiple > 4.0:
+            if multiple < 1.05 or multiple > 2.6:
                 return None
             if c.peak_price > 0 and c.price < 0.62 * c.peak_price:
                 return None
