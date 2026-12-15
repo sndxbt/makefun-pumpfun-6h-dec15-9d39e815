@@ -284,7 +284,7 @@ class Bot:
             if open_count >= MAX_OPEN or len(orders) >= 14:
                 break
             cap = c.real_sol // 100
-            size = min(int(cap * 0.98), int(self.cash * 0.016))
+            size = min(int(cap * 0.98), int(self.cash * 0.030))
             if size < int(0.012 * LAM):
                 continue
             orders.append(self.order("buy", c.mint, size))
