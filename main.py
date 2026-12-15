@@ -163,7 +163,7 @@ class Bot:
         if c.complete or c.creator_sold or c.entered:
             return None
         age = self.slot - c.born_slot
-        if age < 8 or age > (9000 if late else 2600):
+        if age < 8 or age > (9000 if late else 1400):
             return None
         if c.price <= 0 or c.real_sol < int(0.7 * LAM):
             return None
@@ -171,26 +171,26 @@ class Bot:
         if total <= 0:
             return None
         sell_ratio = c.sell_sol / total
-        if sell_ratio > (0.38 if late else 0.27):
+        if sell_ratio > (0.38 if late else 0.18):
             return None
         if c.biggest_sell > 0.30 * max(c.buy_sol, 1):
             return None
         if c.buy_sol > 0 and c.top_buyer > 0.50 * c.buy_sol:
             return None
-        need_buyers = 6 if late else 9
+        need_buyers = 6 if late else 14
         if len(c.buyers) < need_buyers or c.buy_n < need_buyers + 2:
             return None
         # creator skin in the game, unless breadth is overwhelming
-        if c.creator_buy < int(0.08 * LAM) and len(c.buyers) < 16:
+        if c.creator_buy < int(0.20 * LAM) and len(c.buyers) < 22:
             return None
         if c.first_price > 0:
             multiple = c.price / c.first_price
-            if multiple < 1.15 or multiple > 7.0:
+            if multiple < 1.25 or multiple > 4.0:
                 return None
             if c.peak_price > 0 and c.price < 0.62 * c.peak_price:
                 return None
         r_buy, r_sell, r_buyers = self.recent_stats(c, 160)
-        if r_buy < int(0.25 * LAM) or r_buyers < 3:
+        if r_buy < int(0.45 * LAM) or r_buyers < 4:
             return None
         if r_sell > 0.45 * max(r_buy, 1):
             return None
@@ -244,10 +244,10 @@ class Bot:
             dump = c.creator_sold or (r_sell > r_buy and ret < c.pos_peak - 0.18)
             exit_now = (
                 dump
-                or ret <= -0.30
-                or (c.pos_peak >= 0.9 and ret <= c.pos_peak - 0.38)
+                or ret <= -0.18
+                or (c.pos_peak >= 0.5 and ret <= c.pos_peak - 0.28)
                 or (c.pos_peak >= 2.2 and ret <= c.pos_peak - 0.55)
-                or (held > 5200 and ret < 0.25)
+                or (held > 3000 and ret < 0.15)
                 or held > 11000
                 or drawdown > 0.22
             )
@@ -260,7 +260,7 @@ class Bot:
                     and r_buyers >= 4 and r_sell <= 0.4 * max(r_buy, 1)
                     and not c.creator_sold and not self.halted):
                 cap = c.real_sol // 100
-                size = min(int(cap * 0.98), int(self.cash * 0.035))
+                size = min(int(cap * 0.98), int(self.cash * 0.022))
                 if size >= int(0.012 * LAM):
                     orders.append(self.order("buy", mint, size))
                     c.added = True
@@ -284,7 +284,7 @@ class Bot:
             if open_count >= MAX_OPEN or len(orders) >= 14:
                 break
             cap = c.real_sol // 100
-            size = min(int(cap * 0.98), int(self.cash * 0.028))
+            size = min(int(cap * 0.98), int(self.cash * 0.016))
             if size < int(0.012 * LAM):
                 continue
             orders.append(self.order("buy", c.mint, size))
